@@ -1,0 +1,10 @@
+{
+  "name": "Friendzy",
+  "short_name": "Friendzy",
+  "description": "A friendly way to chat with people you know.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ff",
+  "theme_color": "#211638",
+  "icons": []
+}

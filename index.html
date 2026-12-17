@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211638">
+<meta name="description" content="Friendzy — a friendly, safer way to chat with people you know.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Friendzy 🫶</title>
+<style>
+:root{--bg:#f7f3ff;--ink:#241b35;--muted:#766d83;--purple:#6e42c1;--pink:#ef78b8;--card:#fff;--line:#eee7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#211638,#56328e 65%,#b45b9d);color:white;padding:22px 18px 26px;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:25px;letter-spacing:.2px}.sub{opacity:.85;font-size:13px;margin-top:5px}
+.lang{border:1px solid #ffffff70;background:#ffffff20;color:white;border-radius:20px;padding:8px 12px}
+main{max-width:650px;margin:auto;padding:18px 16px 95px}.welcome{font-size:21px;font-weight:750;margin:8px 0 5px}.hint{color:var(--muted);font-size:14px;margin:0 0 18px}
+.search{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:15px;background:white;font-size:15px;margin-bottom:15px}
+.section{font-weight:750;margin:18px 2px 10px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:11px;box-shadow:0 5px 18px #39245b0a}
+.person{display:flex;align-items:center;gap:12px}.avatar{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e9d8ff,#ffd9ec);font-size:22px}
+.person strong{display:block}.muted{color:var(--muted);font-size:13px;margin-top:4px}.tag{font-size:11px;background:#f1eaff;color:#623da4;border-radius:20px;padding:5px 8px;margin-left:auto}
+.btn{border:0;border-radius:13px;padding:12px 15px;background:var(--purple);color:white;font-weight:700;font-size:14px}.btn.secondary{background:#f1eaff;color:#57328e}.btn.full{width:100%;margin-top:10px}
+.row{display:flex;align-items:center;gap:9px}.row .btn{margin-left:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:12px;display:grid;gap:4px;justify-items:center}nav button.active{color:var(--purple);font-weight:800}nav span{font-size:20px}
+.page{display:none}.page.active{display:block}.notice{font-size:12px;line-height:1.45;color:#665b73;background:#fff8e9;border:1px solid #f5e4b7;padding:12px;border-radius:13px;margin-top:16px}
+input,textarea{font:inherit}.field{display:block;margin:12px 0 6px;font-size:13px;font-weight:700}.textinput{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:white}
+.chatbox{height:48vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.bubble{max-width:82%;padding:10px 12px;border-radius:15px;margin:8px 0;background:#f1eaff;font-size:14px}.bubble.mine{margin-left:auto;background:#6e42c1;color:#fff}.sendrow{display:flex;gap:8px;margin-top:10px}.sendrow input{flex:1;min-width:0}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">Friendzy 🫶</div><div class="sub" id="tagline">Chat with people you know</div></div><button class="lang" id="langBtn">ਪੰਜਾਬੀ</button></div></header>
+<main>
+<section class="page active" id="home">
+<div class="welcome" id="welcome">Hello, friend! 👋</div><p class="hint" id="homeHint">Your friendly space to keep in touch.</p>
+<input class="search" id="search" placeholder="Search your chats…" aria-label="Search chats">
+<div class="section" id="recentTitle">Recent chats</div>
+<div id="chatList">
+<div class="card row"><div class="avatar">🌼</div><div><strong>Maya</strong><div class="muted" data-en="Hey! How are you?" data-pa="ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਕੀ ਹਾਲ ਹੈ?">Hey! How are you?</div></div><span class="tag">Demo</span><button class="btn secondary" onclick="openChat('Maya')">Open</button></div>
+<div class="card row"><div class="avatar">🌙</div><div><strong>Arjun</strong><div class="muted" data-en="See you tomorrow!" data-pa="ਕੱਲ੍ਹ ਮਿਲਦੇ ਹਾਂ!">See you tomorrow!</div></div><span class="tag">Demo</span><button class="btn secondary" onclick="openChat('Arjun')">Open</button></div>
+</div>
+<div class="section" id="safetyTitle">A safer way to connect</div>
+<div class="card"><strong id="safetyHeading">Friends you know, conversations you control.</strong><p class="small" id="safetyText">This starter keeps connections invite-based. Never share your address, school, passwords, or live location with someone you only know online.</p></div>
+<div class="notice" id="notice">Prototype only: messages are stored only in this browser demo. No real accounts, server, or live messaging are connected yet.</div>
+</section>
+<section class="page" id="chats">
+<div class="welcome" id="chatsHeading">Your chats</div><p class="hint" id="chatsHint">Demo conversations for preview.</p>
+<div class="card"><strong>Maya</strong><p class="small">A sample conversation. Tap Home and choose Open to try sending a demo message.</p></div>
+<div class="card"><strong>Arjun</strong><p class="small">A sample conversation. No real person is connected.</p></div>
+</section>
+<section class="page" id="chat">
+<div class="row"><button class="btn secondary" onclick="showPage('home')">←</button><div><strong id="chatName">Maya</strong><div class="muted">Demo conversation</div></div></div>
+<div class="chatbox" id="messages"><div class="bubble">Hi! Welcome to the Friendzy demo 👋</div><div class="bubble mine">Hello!</div></div>
+<div class="sendrow"><input class="textinput" id="messageInput" placeholder="Write a message…" maxlength="300"><button class="btn" onclick="sendMessage()">Send</button></div>
+<p class="small">Please keep messages kind. Block or report tools will be added before any public launch.</p>
+</section>
+<section class="page" id="profile">
+<div class="welcome" id="profileHeading">Your profile</div><p class="hint" id="profileHint">Preview your profile details.</p>
+<div class="card"><div class="person"><div class="avatar">🙂</div><div><strong id="profileName">Friendzy User</strong><div class="muted">Profile preview · not public</div></div></div>
+<label class="field" for="nameInput">Display name</label><input class="textinput" id="nameInput" value="Friendzy User" maxlength="30">
+<label class="field" for="bioInput">About me</label><textarea class="textinput" id="bioInput" rows="3" maxlength="120" placeholder="A little about you…"></textarea>
+<button class="btn full" onclick="saveProfile()" id="saveBtn">Save profile</button></div>
+<div class="notice">Keep your profile private. Avoid adding your phone number, home address, school, or other identifying details.</div>
+</section>
+<section class="page" id="settings">
+<div class="welcome" id="settingsHeading">Settings & safety</div>
+<div class="card"><strong id="privacyHeading">Privacy first</strong><p class="small" id="privacyText">This preview has no public user directory. A real release needs secure sign-in, age-appropriate safeguards, moderation, and a privacy policy.</p></div>
+<div class="card"><strong id="helpHeading">Need help?</strong><p class="small" id="helpText">If someone makes you uncomfortable, stop replying and tell a trusted adult. Do not meet an online-only contact alone.</p></div>
+<button class="btn secondary full" onclick="alert(currentLang==='pa'?'ਇਹ ਸਿਰਫ਼ ਡੈਮੋ ਹੈ।':'This is a demo only.')">About Friendzy</button>
+</section>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span><b id="navHome">Home</b></button>
+<button data-page="chats" onclick="showPage('chats')"><span>💬</span><b id="navChats">Chats</b></button>
+<button data-page="profile" onclick="showPage('profile')"><span>👤</span><b id="navProfile">Profile</b></button>
+<button data-page="settings" onclick="showPage('settings')"><span>⚙️</span><b id="navSettings">Safety</b></button>
+</nav>
+<script>
+let currentLang='en', currentChat='Maya';
+const translations={
+en:{tagline:'Chat with people you know',welcome:'Hello, friend! 👋',homeHint:'Your friendly space to keep in touch.',search:'Search your chats…',recentTitle:'Recent chats',safetyTitle:'A safer way to connect',safetyHeading:'Friends you know, conversations you control.',safetyText:'This starter keeps connections invite-based. Never share your address, school, passwords, or live location with someone you only know online.',notice:'Prototype only: messages are stored only in this browser demo. No real accounts, server, or live messaging are connected yet.',navHome:'Home',navChats:'Chats',navProfile:'Profile',navSettings:'Safety',chatsHeading:'Your chats',chatsHint:'Demo conversations for preview.',profileHeading:'Your profile',profileHint:'Preview your profile details.',saveBtn:'Save profile',settingsHeading:'Settings & safety',privacyHeading:'Privacy first',privacyText:'This preview has no public user directory. A real release needs secure sign-in, age-appropriate safeguards, moderation, and a privacy policy.',helpHeading:'Need help?',helpText:'If someone makes you uncomfortable, stop replying and tell a trusted adult. Do not meet an online-only contact alone.',send:'Send',message:'Write a message…'},
+pa:{tagline:'ਜਾਣ-ਪਛਾਣ ਵਾਲਿਆਂ ਨਾਲ ਗੱਲਬਾਤ',welcome:'ਜੀ ਆਇਆਂ ਨੂੰ! 👋',homeHint:'ਦੋਸਤਾਂ ਨਾਲ ਸੰਪਰਕ ਵਿੱਚ ਰਹਿਣ ਦੀ ਤੁਹਾਡੀ ਜਗ੍ਹਾ।',search:'ਆਪਣੀਆਂ ਚੈਟਾਂ ਲੱਭੋ…',recentTitle:'ਹਾਲੀਆ ਚੈਟਾਂ',safetyTitle:'ਸੁਰੱਖਿਅਤ ਤਰੀਕੇ ਨਾਲ ਜੁੜੋ',safetyHeading:'ਜਾਣੇ-ਪਛਾਣੇ ਦੋਸਤ, ਗੱਲਬਾਤ ਤੁਹਾਡੇ ਕੰਟਰੋਲ ਵਿੱਚ।',safetyText:'ਇਸ ਵਰਜਨ ਵਿੱਚ ਸਿਰਫ਼ ਸੱਦੇ ਰਾਹੀਂ ਦੋਸਤੀ ਦਾ ਵਿਚਾਰ ਹੈ। ਆਨਲਾਈਨ ਮਿਲੇ ਅਣਜਾਣ ਵਿਅਕਤੀ ਨਾਲ ਪਤਾ, ਸਕੂਲ, ਪਾਸਵਰਡ ਜਾਂ ਲਾਈਵ ਲੋਕੇਸ਼ਨ ਸਾਂਝੀ ਨਾ ਕਰੋ।',notice:'ਇਹ ਸਿਰਫ਼ ਪ੍ਰੋਟੋਟਾਈਪ ਹੈ: ਸੁਨੇਹੇ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਡੈਮੋ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ। ਅਸਲੀ ਖਾਤੇ ਜਾਂ ਲਾਈਵ ਚੈਟ ਸਰਵਰ ਨਾਲ ਨਹੀਂ ਜੁੜੇ।',navHome:'ਮੁੱਖ',navChats:'ਚੈਟਾਂ',navProfile:'ਪ੍ਰੋਫ਼ਾਈਲ',navSettings:'ਸੁਰੱਖਿਆ',chatsHeading:'ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ',chatsHint:'ਦੇਖਣ ਲਈ ਡੈਮੋ ਗੱਲਬਾਤ।',profileHeading:'ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ',profileHint:'ਆਪਣੀ ਪ੍ਰੋਫ਼ਾਈਲ ਦੀ ਝਲਕ ਵੇਖੋ।',saveBtn:'ਸੇਵ ਕਰੋ',settingsHeading:'ਸੈਟਿੰਗਾਂ ਅਤੇ ਸੁਰੱਖਿਆ',privacyHeading:'ਪ੍ਰਾਈਵੇਸੀ ਪਹਿਲਾਂ',privacyText:'ਇਸ ਝਲਕ ਵਿੱਚ ਕੋਈ ਜਨਤਕ ਯੂਜ਼ਰ ਡਾਇਰੈਕਟਰੀ ਨਹੀਂ ਹੈ। ਅਸਲੀ ਐਪ ਲਈ ਸੁਰੱਖਿਅਤ ਲਾਗਇਨ, ਉਮਰ ਅਨੁਸਾਰ ਸੁਰੱਖਿਆ, ਮਾਡਰੇਸ਼ਨ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ ਨੀਤੀ ਲੋੜੀਂਦੀ ਹੈ।',helpHeading:'ਮਦਦ ਚਾਹੀਦੀ ਹੈ?',helpText:'ਜੇ ਕੋਈ ਤੁਹਾਨੂੰ ਅਸਹਿਜ ਮਹਿਸੂਸ ਕਰਵਾਏ, ਜਵਾਬ ਦੇਣਾ ਰੋਕੋ ਅਤੇ ਕਿਸੇ ਭਰੋਸੇਯੋਗ ਵੱਡੇ ਨੂੰ ਦੱਸੋ। ਸਿਰਫ਼ ਆਨਲਾਈਨ ਜਾਣੇ ਵਿਅਕਤੀ ਨੂੰ ਇਕੱਲੇ ਨਾ ਮਿਲੋ।',send:'ਭੇਜੋ',message:'ਸੁਨੇਹਾ ਲਿਖੋ…'}
+};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+function openChat(name){currentChat=name;document.getElementById('chatName').textContent=name;showPage('chat');}
+function sendMessage(){const input=document.getElementById('messageInput');const val=input.value.trim();if(!val)return;const b=document.createElement('div');b.className='bubble mine';b.textContent=val;document.getElementById('messages').appendChild(b);input.value='';document.getElementById('messages').scrollTop=99999;}
+function saveProfile(){const v=document.getElementById('nameInput').value.trim()||'Friendzy User';document.getElementById('profileName').textContent=v;alert(currentLang==='pa'?'ਪ੍ਰੋਫ਼ਾਈਲ ਇਸ ਡੈਮੋ ਵਿੱਚ ਸੇਵ ਹੋ ਗਈ।':'Profile saved in this demo.');}
+document.getElementById('langBtn').onclick=()=>{currentLang=currentLang==='en'?'pa':'en';const t=translations[currentLang];Object.keys(t).forEach(k=>{const el=document.getElementById(k);if(el){if(k==='search'||k==='message')el.placeholder=t[k];else el.textContent=t[k];}});document.getElementById('langBtn').textContent=currentLang==='en'?'ਪੰਜਾਬੀ':'English';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[currentLang]);document.querySelectorAll('.sendrow .btn').forEach(el=>el.textContent=t.send);document.getElementById('messageInput').placeholder=t.message;};
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#chatList .card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'flex':'none');});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
